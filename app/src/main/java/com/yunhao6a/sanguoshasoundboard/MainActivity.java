@@ -111,7 +111,8 @@ public class MainActivity extends Activity {
             GridLayout.LayoutParams params = new GridLayout.LayoutParams();
             params.width = 0;
             params.height = ViewGroup.LayoutParams.WRAP_CONTENT;
-            params.columnWeight = 1;
+            // API 中没有 columnWeight 字段，用带权重的列 spec 实现等宽按钮。
+            params.columnSpec = GridLayout.spec(GridLayout.UNDEFINED, 1f);
             params.setMargins(0, 0, margin, margin);
             button.setLayoutParams(params);
             button.setOnClickListener(v -> sfxPlayer.play(rawName));
