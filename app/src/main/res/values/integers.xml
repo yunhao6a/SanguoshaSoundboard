@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 手机竖屏：音效按钮每行 2 个 -->
+    <integer name="sfx_columns">2</integer>
+</resources>
