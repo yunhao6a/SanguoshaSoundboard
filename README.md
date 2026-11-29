@@ -60,15 +60,10 @@ SanguoshaSoundboard/
 - Android 资源名只能包含小写字母、数字和下划线；保持文件名一致，扩展名可用 `.wav` / `.mp3` / `.ogg` / `.m4a`。
 - 新增/改文案：编辑 `app/src/main/res/values/strings.xml` 的 `bgm_raw_names`、`bgm_labels`、`sfx_raw_names`、`sfx_labels` 四个数组（顺序一一对应）。
 - 版权说明：《三国杀》BGM 与击杀播报的权利归其权利人所有。请仅在已获授权或个人学习范围内使用与分发。
-
 ## 图标配置
-
-来源：`D:\ai project\picture\yunhao6a,program.jpg`（1920×1920，已复制进项目）。
-
 - Android 8.0（API 26）以上：`mipmap-anydpi-v26/ic_launcher.xml` 自适应图标，背景色 `#1F2329`，前景引用 `drawable/ic_launcher_foreground.xml`，图片缩到 66dp 安全区内避免被launcher裁剪。
 - Android 8.0 以下：直接使用 `mipmap-nodpi/ic_launcher.jpg`。
 - `AndroidManifest.xml` 已设置 `android:icon` 与 `android:roundIcon`。
-
 ## 默认行为
 
 - BGM 首次安装为「经典」，且默认**单曲循环**（`Switch` 默认勾选、SharedPreferences 默认 `true`，点击开关可手动关闭）。
