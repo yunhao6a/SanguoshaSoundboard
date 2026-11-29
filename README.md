@@ -2,6 +2,12 @@
 
 简约风格的 Android 本地音频播放器：4 首 BGM 可切换（经典/大厅/鏖战/七夕）、播放/暂停、单曲循环、音量调节，以及 8 段击杀播报（一破～无双）。所有音频为用户提供的本地 MP3，打包在 `res/raw`，Manifest 未声明 INTERNET 权限，运行时不访问网络或外部路径。
 
+## 下载安装
+
+- 前往 [GitHub Releases](https://github.com/yunhao6a/SanguoshaSoundboard/releases) 下载 `SanguoshaSoundboard-v1.0.0.apk`。
+- 手机设置中允许安装「未知来源」应用，然后打开 APK 安装即可；支持 Android 7.0（API 24）及以上。
+- 当前 APK 为 debug 签名版本，方便直接安装体验；正式分发建议改用自有正式 keystore 签名。
+
 ## 目录结构
 
 ```
@@ -78,4 +84,11 @@ SanguoshaSoundboard/
 
 ## 构建
 
-使用 Android Studio（自带 JDK 17）打开项目目录即可同步并运行；Gradle 8.7 / AGP 8.6.1 / compileSdk 35。首次同步会由 Android Studio 自动补齐 Gradle Wrapper 的 `gradle-wrapper.jar`；若用命令行，先在装有 Gradle 8.7 的环境执行 `gradle wrapper` 再构建。
+- 环境要求：JDK 17、Gradle 8.7、Android SDK Platform 35 + Build-Tools 35.0.0（AGP 8.6.1）。
+- 用 Android Studio 打开项目目录即可同步运行；首次同步会自动补齐 Gradle Wrapper 的 `gradle-wrapper.jar`。命令行可先执行 `gradle wrapper` 再 `./gradlew assembleDebug`。
+- 产物路径：`app/build/outputs/apk/debug/app-debug.apk`。
+- 国内网络建议使用镜像：Gradle 发行版可用腾讯云镜像，Maven 依赖可配置阿里云镜像仓库；本项目源码本身不写死任何镜像地址。
+
+## 版本说明
+
+- `v1.0.0`：内置 4 首 BGM + 8 段击杀播报，支持 BGM 切换、单曲循环与音量调节。
