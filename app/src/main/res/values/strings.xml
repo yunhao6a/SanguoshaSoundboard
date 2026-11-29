@@ -2,25 +2,43 @@
 <resources>
     <string name="app_name">三国杀音效盒子</string>
     <string name="title_main">三国杀 · 音效盒子</string>
-    <string name="subtitle">本地音频播放 · BGM 默认单曲循环</string>
+    <string name="subtitle">本地音频播放 · 可切换 4 首 BGM</string>
     <string name="status_ready">已就绪：点击击杀播报试听</string>
     <string name="bgm_section">背景音乐</string>
     <string name="btn_bgm_play">播放 BGM</string>
     <string name="btn_bgm_pause">暂停 BGM</string>
+    <string name="btn_bgm_prev">上一曲</string>
+    <string name="btn_bgm_next">下一曲</string>
+    <string name="bgm_classic">经典</string>
     <string name="loop_label">单曲循环</string>
     <string name="volume_label">音量</string>
     <string name="sfx_section">击杀播报</string>
-    <string name="footer_hint">占位音频位于 app/src/main/res/raw，按同名文件替换即可（需自行取得音频授权）。</string>
+    <string name="footer_hint">音频位于 app/src/main/res/raw，按同名文件替换即可；版权归原权利人所有。</string>
 
-    <!-- 数组顺序需与 sfx_raw_names 一一对应；raw 名称不含扩展名。 -->
+    <!-- BGM：名称与展示文案一一对应，默认第一首（经典）。 -->
+    <string-array name="bgm_raw_names">
+        <item>bgm_sanguosha</item>
+        <item>bgm_dating</item>
+        <item>bgm_aohan</item>
+        <item>bgm_qixi</item>
+    </string-array>
+
+    <string-array name="bgm_labels">
+        <item>经典</item>
+        <item>大厅</item>
+        <item>鏖战</item>
+        <item>七夕</item>
+    </string-array>
+
+    <!-- 击杀播报：raw 名称不含扩展名。 -->
     <string-array name="sfx_raw_names">
         <item>sfx_wolong_yipo</item>
         <item>sfx_shuanglian_yizhan</item>
         <item>sfx_sanlian_jushi</item>
         <item>sfx_silian_wudi</item>
-        <item>sfx_wulian_miedi</item>
-        <item>sfx_liulian_miedi</item>
-        <item>sfx_qilian_miedi</item>
+        <item>sfx_wulian_zhutian</item>
+        <item>sfx_liulian_zhutian</item>
+        <item>sfx_qilian_zhutian</item>
         <item>sfx_wushuang_qushou</item>
     </string-array>
 
@@ -29,9 +47,9 @@
         <item>双连，一战成名</item>
         <item>三连，举世皆惊</item>
         <item>四连，天下无敌</item>
-        <item>五连，诸天灭地</item>
-        <item>六连，诸天灭地</item>
-        <item>七连，诸天灭地</item>
+        <item>五连，诛天灭地</item>
+        <item>六连，诛天灭地</item>
+        <item>七连，诛天灭地</item>
         <item>无双，万军取首</item>
     </string-array>
 </resources>

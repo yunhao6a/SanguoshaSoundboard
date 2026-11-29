@@ -1,6 +1,6 @@
 # 三国杀音效盒子（SanguoshaSoundboard）
 
-简约风格的 Android 本地音频播放器：BGM 播放/暂停、**默认单曲循环**、音量调节，以及 8 个击杀播报按钮（一破～无双）。不含技能音效。所有音频来自 `res/raw`，Manifest 未声明 INTERNET 权限，运行时不访问网络或外部路径。
+简约风格的 Android 本地音频播放器：4 首 BGM 可切换（经典/大厅/鏖战/七夕）、播放/暂停、单曲循环、音量调节，以及 8 段击杀播报（一破～无双）。所有音频为用户提供的本地 MP3，打包在 `res/raw`，Manifest 未声明 INTERNET 权限，运行时不访问网络或外部路径。
 
 ## 目录结构
 
@@ -28,29 +28,32 @@ SanguoshaSoundboard/
 │           ├── drawable-nodpi/ic_launcher_source.jpg  # 图标原图（1920×1920）
 │           ├── mipmap-nodpi/ic_launcher.jpg           # 低版本系统启动图标
 │           ├── mipmap-anydpi-v26/ic_launcher.xml      # Android 8+ 自适应图标
-│           └── raw/                     # 占位音频（9 个 WAV）
-└── tools/generate_placeholders.py       # 重新生成占位 WAV（仅标准库）
+│           └── raw/                     # 12 个真实 MP3（4 BGM + 8 播报）
+└── tools/generate_placeholders.py       # 占位 WAV 生成器（默认跳过已存在文件）
 ```
 
-## 替换音频（重要）
+## 内置音频
 
-`res/raw/` 中的 WAV 是**可播放的占位音源**（低音量提示音），不是游戏原声。按同名文件替换即可，无需改代码：
+`res/raw/` 中已内置用户提供的 12 个 MP3（来源：`三国杀Online V4.0.8.5音乐音效`）。按同名文件替换即可，无需改代码：
 
-| 文件名 | 按钮文案 |
+| 文件名 | 用途 / 按钮文案 |
 | --- | --- |
-| `bgm_sanguosha.wav` | 背景音乐 |
-| `sfx_wolong_yipo.wav` | 一破，卧龙出山 |
-| `sfx_shuanglian_yizhan.wav` | 双连，一战成名 |
-| `sfx_sanlian_jushi.wav` | 三连，举世皆惊 |
-| `sfx_silian_wudi.wav` | 四连，天下无敌 |
-| `sfx_wulian_miedi.wav` | 五连，诸天灭地 |
-| `sfx_liulian_miedi.wav` | 六连，诸天灭地 |
-| `sfx_qilian_miedi.wav` | 七连，诸天灭地 |
-| `sfx_wushuang_qushou.wav` | 无双，万军取首 |
+| `bgm_sanguosha.mp3` | BGM · 经典（默认） |
+| `bgm_dating.mp3` | BGM · 大厅 |
+| `bgm_aohan.mp3` | BGM · 鏖战 |
+| `bgm_qixi.mp3` | BGM · 七夕 |
+| `sfx_wolong_yipo.mp3` | 一破，卧龙出山 |
+| `sfx_shuanglian_yizhan.mp3` | 双连，一战成名 |
+| `sfx_sanlian_jushi.mp3` | 三连，举世皆惊 |
+| `sfx_silian_wudi.mp3` | 四连，天下无敌 |
+| `sfx_wulian_zhutian.mp3` | 五连，诛天灭地 |
+| `sfx_liulian_zhutian.mp3` | 六连，诛天灭地 |
+| `sfx_qilian_zhutian.mp3` | 七连，诛天灭地 |
+| `sfx_wushuang_qushou.mp3` | 无双，万军取首 |
 
 - Android 资源名只能包含小写字母、数字和下划线；保持文件名一致，扩展名可用 `.wav` / `.mp3` / `.ogg` / `.m4a`。
-- 新增/改文案：编辑 `app/src/main/res/values/strings.xml` 的 `sfx_raw_names` 与 `sfx_labels` 两个数组（顺序一一对应），并放入同名音频。
-- 版权说明：《三国杀》BGM 与击杀播报的权利归其权利人所有。本项目只包含原创占位音，请在取得合法授权后再替换为真实音频。
+- 新增/改文案：编辑 `app/src/main/res/values/strings.xml` 的 `bgm_raw_names`、`bgm_labels`、`sfx_raw_names`、`sfx_labels` 四个数组（顺序一一对应）。
+- 版权说明：《三国杀》BGM 与击杀播报的权利归其权利人所有。请仅在已获授权或个人学习范围内使用与分发。
 
 ## 图标配置
 
@@ -62,8 +65,9 @@ SanguoshaSoundboard/
 
 ## 默认行为
 
-- BGM 首次安装即**单曲循环**（`Switch` 默认勾选、SharedPreferences 默认 `true`，点击开关可手动关闭）。
-- 音量默认 70%，循环与音量设置会被保存，下次打开沿用。
+- BGM 首次安装为「经典」，且默认**单曲循环**（`Switch` 默认勾选、SharedPreferences 默认 `true`，点击开关可手动关闭）。
+- BGM 卡片提供「上一曲 / 下一曲」按钮，在 4 首曲目间循环切换；切歌前若在播放，新曲目会自动续播。
+- 音量默认 70%；当前曲目、循环开关与音量都会保存，下次打开沿用。
 
 ## 错误处理
 

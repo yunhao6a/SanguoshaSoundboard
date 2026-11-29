@@ -12,13 +12,13 @@ import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
 
-/** 单页音效盒：BGM 控制 + 击杀播报按钮，全部使用本地资源。 */
+/** 单页音效盒：BGM 控制（含切换）+ 击杀播报按钮，全部使用本地资源。 */
 public class MainActivity extends Activity {
 
     private static final String PREF_NAME = "soundboard_prefs";
     private static final String PREF_VOLUME = "volume_percent";
     private static final String PREF_LOOP = "loop_enabled";
-    private static final String BGM_RAW_NAME = "bgm_sanguosha";
+    private static final String PREF_BGM_INDEX = "bgm_index";
     private static final long ERROR_TOAST_INTERVAL_MS = 500;
 
     private BgmPlayer bgmPlayer;
@@ -26,10 +26,17 @@ public class MainActivity extends Activity {
     private SharedPreferences prefs;
 
     private Button bgmButton;
+    private Button btnBgmPrev;
+    private Button btnBgmNext;
     private Switch loopSwitch;
     private SeekBar volumeSeek;
     private TextView volumeValue;
+    private TextView bgmNameText;
     private TextView statusText;
+
+    private String[] bgmRawNames;
+    private String[] bgmLabels;
+    private int bgmIndex = 0;
 
     private boolean resumeBgmAfterPause = false;
     private long lastErrorAt = 0;
@@ -41,6 +48,9 @@ public class MainActivity extends Activity {
         setContentView(R.layout.activity_main);
 
         bgmButton = findViewById(R.id.btn_bgm_toggle);
+        btnBgmPrev = findViewById(R.id.btn_bgm_prev);
+        btnBgmNext = findViewById(R.id.btn_bgm_next);
+        bgmNameText = findViewById(R.id.tv_bgm_name);
         loopSwitch = findViewById(R.id.switch_loop);
         volumeSeek = findViewById(R.id.seek_volume);
         volumeValue = findViewById(R.id.tv_volume_value);
@@ -51,6 +61,12 @@ public class MainActivity extends Activity {
         bgmPlayer = new BgmPlayer(this, this::showMessage);
         sfxPlayer = new SfxPlayer(this, this::showMessage);
 
+        bgmRawNames = getResources().getStringArray(R.array.bgm_raw_names);
+        bgmLabels = getResources().getStringArray(R.array.bgm_labels);
+        int savedIndex = prefs.getInt(PREF_BGM_INDEX, 0);
+        bgmIndex = Math.max(0, Math.min(savedIndex, bgmRawNames.length - 1));
+        bgmNameText.setText(bgmLabels[bgmIndex]);
+
         int savedVolume = prefs.getInt(PREF_VOLUME, 70);
         boolean savedLoop = prefs.getBoolean(PREF_LOOP, true);
         volumeSeek.setProgress(savedVolume);
@@ -60,12 +76,15 @@ public class MainActivity extends Activity {
         bgmPlayer.setLooping(savedLoop);
         updateVolumeLabel(savedVolume);
         statusText.setText(R.string.status_ready);
-        bgmPlayer.load(BGM_RAW_NAME);
+        bgmPlayer.load(bgmRawNames[bgmIndex]);
 
         bgmButton.setOnClickListener(v -> {
             bgmPlayer.toggle();
             updateBgmUi();
         });
+
+        btnBgmPrev.setOnClickListener(v -> switchBgm(-1));
+        btnBgmNext.setOnClickListener(v -> switchBgm(1));
 
         loopSwitch.setOnCheckedChangeListener((buttonView, isChecked) -> {
             bgmPlayer.setLooping(isChecked);
@@ -119,6 +138,20 @@ public class MainActivity extends Activity {
             sfxGrid.addView(button);
         }
 
+        updateBgmUi();
+    }
+
+    /** 循环切换 BGM；若切歌前正在播放，则新曲目自动续播。 */
+    private void switchBgm(int step) {
+        boolean wasPlaying = bgmPlayer.isPlaying();
+        bgmIndex = (bgmIndex + step + bgmRawNames.length) % bgmRawNames.length;
+        bgmPlayer.load(bgmRawNames[bgmIndex]);
+        if (wasPlaying) {
+            bgmPlayer.start();
+        }
+        bgmNameText.setText(bgmLabels[bgmIndex]);
+        statusText.setText("已切换 BGM：" + bgmLabels[bgmIndex]);
+        prefs.edit().putInt(PREF_BGM_INDEX, bgmIndex).apply();
         updateBgmUi();
     }
 
