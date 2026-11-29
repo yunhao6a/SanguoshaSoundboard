@@ -111,4 +111,4 @@ git push -u origin main
 gh project link 1 --owner yunhao6a --repo yunhao6a/SanguoshaSoundboard
 ```
 
-推送前可用 `git status` 检查待提交文件。当前本地已完成 `git init`、身份配置与首次提交（`d34c405`），`origin` 已指向上面的仓库，只差 `git push -u origin main`。提交身份可在仓库内用 `git config user.name/user.email` 修改；如需改已提交的作者，改完配置后执行 `git commit --amend --reset-author --no-edit`。
+推送前可用 `git status` 检查待提交文件；首次推送用 `git push -u origin main`，之后直接 `git push`。提交身份可在仓库内用 `git config user.name/user.email` 修改；如需改已提交的作者，改完配置后执行 `git commit --amend --reset-author --no-edit`（仅适用于尚未推送的提交）。
