@@ -40,6 +40,10 @@
         <item>sfx_liulian_zhutian</item>
         <item>sfx_qilian_zhutian</item>
         <item>sfx_wushuang_qushou</item>
+        <item>sfx_diankuang_tulu</item>
+        <item>sfx_fengkuang_shalu</item>
+        <item>sfx_miaoshou_huichun</item>
+        <item>sfx_yishu_gaochao</item>
     </string-array>
 
     <string-array name="sfx_labels">
@@ -51,5 +55,9 @@
         <item>六连，诛天灭地</item>
         <item>七连，诛天灭地</item>
         <item>无双，万军取首</item>
+        <item>癫狂屠戮</item>
+        <item>疯狂杀戮</item>
+        <item>妙手回春</item>
+        <item>医术高超</item>
     </string-array>
 </resources>

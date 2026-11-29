@@ -23,6 +23,10 @@ SFX = (
     "sfx_liulian_zhutian",
     "sfx_qilian_zhutian",
     "sfx_wushuang_qushou",
+    "sfx_diankuang_tulu",
+    "sfx_fengkuang_shalu",
+    "sfx_miaoshou_huichun",
+    "sfx_yishu_gaochao",
 )
 
 

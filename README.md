@@ -1,6 +1,6 @@
 # 三国杀音效盒子（SanguoshaSoundboard）
 
-简约风格的 Android 本地音频播放器：4 首 BGM 可切换（经典/大厅/鏖战/七夕）、播放/暂停、单曲循环、音量调节，以及 8 段击杀播报（一破～无双）。所有音频为用户提供的本地 MP3，打包在 `res/raw`，Manifest 未声明 INTERNET 权限，运行时不访问网络或外部路径。
+简约风格的 Android 本地音频播放器：4 首 BGM 可切换（经典/大厅/鏖战/七夕）、播放/暂停、单曲循环、音量调节，以及 12 段播报（一破～无双 + 癫狂屠戮等）。所有音频为用户提供的本地 MP3，打包在 `res/raw`，Manifest 未声明 INTERNET 权限，运行时不访问网络或外部路径。
 
 ## 下载安装
 
@@ -34,13 +34,13 @@ SanguoshaSoundboard/
 │           ├── drawable-nodpi/ic_launcher_source.jpg  # 图标原图（1920×1920）
 │           ├── mipmap-nodpi/ic_launcher.jpg           # 低版本系统启动图标
 │           ├── mipmap-anydpi-v26/ic_launcher.xml      # Android 8+ 自适应图标
-│           └── raw/                     # 12 个真实 MP3（4 BGM + 8 播报）
+│           └── raw/                     # 16 个真实 MP3（4 BGM + 12 播报）
 └── tools/generate_placeholders.py       # 占位 WAV 生成器（默认跳过已存在文件）
 ```
 
 ## 内置音频
 
-`res/raw/` 中已内置用户提供的 12 个 MP3（来源：`三国杀Online V4.0.8.5音乐音效`）。按同名文件替换即可，无需改代码：
+`res/raw/` 中已内置用户提供的 16 个 MP3（来源：`三国杀Online V4.0.8.5音乐音效`）。按同名文件替换即可，无需改代码：
 
 | 文件名 | 用途 / 按钮文案 |
 | --- | --- |
@@ -56,6 +56,10 @@ SanguoshaSoundboard/
 | `sfx_liulian_zhutian.mp3` | 六连，诛天灭地 |
 | `sfx_qilian_zhutian.mp3` | 七连，诛天灭地 |
 | `sfx_wushuang_qushou.mp3` | 无双，万军取首 |
+| `sfx_diankuang_tulu.mp3` | 癫狂屠戮 |
+| `sfx_fengkuang_shalu.mp3` | 疯狂杀戮 |
+| `sfx_miaoshou_huichun.mp3` | 妙手回春 |
+| `sfx_yishu_gaochao.mp3` | 医术高超 |
 
 - Android 资源名只能包含小写字母、数字和下划线；保持文件名一致，扩展名可用 `.wav` / `.mp3` / `.ogg` / `.m4a`。
 - 新增/改文案：编辑 `app/src/main/res/values/strings.xml` 的 `bgm_raw_names`、`bgm_labels`、`sfx_raw_names`、`sfx_labels` 四个数组（顺序一一对应）。
@@ -91,4 +95,4 @@ SanguoshaSoundboard/
 
 ## 版本说明
 
-- `v1.0.0`：内置 4 首 BGM + 8 段击杀播报，支持 BGM 切换、单曲循环与音量调节。
+- `v1.0.0`：内置 4 首 BGM + 12 段播报，支持 BGM 切换、单曲循环与音量调节。
